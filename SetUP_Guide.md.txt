@@ -1,0 +1,96 @@
+ZeroTrustDR – Setup Guide
+
+1. Project Introduction
+
+Cyberattack-Resilient SQL Server with Zero-Trust DR Strategy is a cybersecurity project designed to demonstrate secure database management, backup, disaster recovery and access control.
+
+2. Software Requirements
+
+Windows 10/11
+
+Python
+
+Docker Desktop
+
+Git
+
+VS Code (optional)
+
+
+3. Download Project
+
+Clone the GitHub repository:
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Open project folder:
+
+cd ZeroTrustDR
+
+
+4. Create Virtual Environment
+
+python -m venv .venv
+
+Activate it:
+
+.venv\Scripts\activate
+
+
+5. Install Dependencies
+
+pip install -r requirements.txt
+
+
+6. Configure Environment
+
+Create your local environment file:
+
+copy .env.example .env
+
+Configure your own local passwords and environment variables inside .env.
+
+Never upload actual passwords or private keys to GitHub.
+
+
+7. Start Docker
+
+Open Docker Desktop first.
+
+Run:
+
+docker compose up -d
+
+Check containers:
+
+docker ps
+
+
+8. Initialize Project
+
+python setup_lab.py
+
+
+9. Run Application
+
+streamlit run app.py
+
+Open the local URL shown in the terminal.
+
+Default Streamlit URL:
+
+http://localhost:8501
+
+
+10. Stop Application
+
+Press CTRL + C.
+
+Stop Docker:
+
+docker compose down
+
+
+11. Security Note
+
+Use only demo credentials and locally generated encryption keys. Never share real passwords, private keys or database secrets publicly.

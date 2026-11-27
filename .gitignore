@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+vault/
+trusted_store/
+keys/
+config/users.json
+*.tmp

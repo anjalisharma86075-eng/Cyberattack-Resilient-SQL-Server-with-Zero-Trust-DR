@@ -1,0 +1,315 @@
+ZeroTrustDR – User Guide
+
+Project Name: Cyberattack-Resilient SQL Server with Zero-Trust DR Strategy
+
+1. Introduction
+
+ZeroTrustDR is a cybersecurity and disaster recovery project designed to protect SQL Server databases against ransomware attacks, unauthorized access, insider threats and data loss.
+
+The application provides a Streamlit-based dashboard to manage database security, encrypted backups, audit monitoring, blockchain integrity verification and disaster recovery.
+
+2. Application Login
+
+Open the application in your browser:
+
+http://localhost:8501
+
+Demo Login Credentials
+
+Username
+
+Password
+
+Role
+
+admin
+
+Admin@123
+
+DR Administrator
+
+officer
+
+Officer@123
+
+Security Officer
+
+operator
+
+Operator@123
+
+DR Operator
+
+auditor
+
+Auditor@123
+
+Auditor
+
+employee
+
+Employee@123
+
+Bank Employee
+
+Two-Factor Authentication:
+
+Enter your username and password.
+
+Continue to the OTP screen.
+
+In demo mode, the current 6-digit authenticator code is displayed on the screen.
+
+Enter the code to access the dashboard.
+
+3. Command Center
+
+The Command Center provides an overview of the complete disaster recovery environment.
+
+Features:
+
+Primary and Secondary SQL Server status
+
+Database health monitoring
+
+Backup statistics
+
+Vault integrity status
+
+DR Blockchain integrity
+
+Security alerts
+
+Latest recovery incident status
+
+4. Banking Module
+
+The Banking module provides a demonstration banking interface.
+
+Features:
+
+View customer accounts
+
+Check account balances
+
+Transfer money
+
+Deposit cash
+
+Open new accounts
+
+View recent transactions
+
+All banking operations use SQL Server stored procedures and are recorded in the transaction ledger.
+
+5. Backups and Vault
+
+This module manages secure database backups.
+
+Features:
+
+Full database backup
+
+Transaction log backup
+
+Automatic log backup scheduling
+
+AES-256 encrypted backups
+
+SHA-256 integrity verification
+
+Immutable backup vault
+
+Backup retention protection
+
+The vault is designed to protect backups even when the primary database is compromised.
+
+6. Attack Lab
+
+The Attack Lab provides controlled cybersecurity simulations.
+
+Available scenarios:
+
+1. Ransomware Simulation
+
+Simulates database destruction.
+
+Attempts to delete local backups.
+
+Demonstrates protection of the backup vault.
+
+Tests disaster recovery.
+
+2. Insider Threat
+
+Demonstrates misuse of authorized access.
+
+Tests least-privilege restrictions.
+
+Generates security audit events.
+
+3. SQL Injection
+
+Compares vulnerable and protected SQL search operations.
+
+Demonstrates parameterized queries and input filtering.
+
+4. DDoS Simulation
+
+Generates parallel database requests.
+
+Measures application response time.
+
+Demonstrates rate limiting and connection protection.
+
+5. File Tampering
+
+Demonstrates backup file integrity verification.
+
+Detects modified backup files.
+
+IMPORTANT: These simulations are for isolated demo containers only. Ransomware simulation intentionally damages the active lab database. Always take a full backup first.
+
+7. Audit and Threat Monitoring
+
+This module monitors database activity and security events.
+
+Features:
+
+Security alerts
+
+SQL Server audit trail
+
+Failed login monitoring
+
+Blocked database operations
+
+Threat detection rules
+
+Account containment
+
+It helps identify suspicious activities and unauthorized operations.
+
+8. Ledger and Blockchain
+
+This module provides two integrity mechanisms.
+
+SQL Server Ledger
+
+Maintains transaction history.
+
+Tracks database row changes.
+
+Supports ledger verification.
+
+DR Blockchain
+
+Records disaster recovery actions.
+
+Uses cryptographic hashes.
+
+Maintains linked audit records.
+
+Detects unauthorized modifications.
+
+9. Recovery and Failover
+
+This module restores database availability after an attack or failure.
+
+Recovery workflow:
+
+Select the target SQL Server node.
+
+Select the required recovery point.
+
+Preview the recovery plan.
+
+Submit a recovery request.
+
+Obtain approval from another authorized user.
+
+Execute the approved recovery.
+
+Verify backup integrity.
+
+Restore the database.
+
+Verify SQL Server Ledger.
+
+Measure RTO and RPO.
+
+The application follows a two-person approval mechanism for sensitive disaster recovery operations.
+
+10. Access Control
+
+This module manages identities and permissions.
+
+Features:
+
+User authentication
+
+Two-factor authentication
+
+Role-based access control
+
+SQL Server least privilege
+
+Panel user management
+
+Authenticator enrollment
+
+Different users have different permissions according to their responsibilities.
+
+11. Lab Settings
+
+The administrator can:
+
+Check environment configuration.
+
+Repair SQL setup.
+
+Reset the demonstration lab.
+
+Resetting the lab recreates the demo BankDB on both SQL Server nodes and destroys its current database contents.
+
+12. Project Security
+
+The project demonstrates:
+
+Zero-Trust access control
+
+Role-based permissions
+
+Two-factor authentication
+
+Encrypted backups
+
+Immutable backup storage
+
+SQL Server Ledger
+
+Blockchain-based integrity verification
+
+Security auditing
+
+Disaster recovery
+
+Two-person approval
+
+13. Important Notes
+
+This project is designed for local demonstration and educational purposes.
+
+Use only fictional sample banking data.
+
+Never publish actual database passwords or private encryption keys.
+
+Keep environment variables and private configuration files secure.
+
+Change demo credentials before any non-demo deployment.
+
+14. Conclusion
+
+ZeroTrustDR demonstrates how Zero-Trust security principles, database auditing, encrypted backups, blockchain integrity and disaster recovery can work together to improve database resilience against cyberattacks.
+
+The project provides a practical environment for understanding database security, ransomware protection, backup verification and disaster recovery procedures.

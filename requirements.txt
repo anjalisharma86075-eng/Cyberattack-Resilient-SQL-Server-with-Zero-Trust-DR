@@ -1,0 +1,6 @@
+streamlit>=1.50,<2
+pyodbc>=5.1
+pyotp>=2.9
+qrcode[pil]>=7.4
+# If you cannot install "ODBC Driver 18 for SQL Server", install this instead:
+# pymssql>=2.3

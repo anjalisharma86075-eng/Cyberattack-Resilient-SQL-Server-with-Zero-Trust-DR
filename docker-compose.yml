@@ -1,0 +1,49 @@
+# Two SQL Server 2022 instances: production (primary) and DR site (secondary).
+# They share NO folders: backups leave the primary only through the DR service
+# (docker cp -> immutable vault), so a compromised server cannot touch them.
+name: zero-trust-dr
+
+services:
+  sql-primary:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-primary
+    hostname: sql-primary
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${PRIMARY_SA_PASSWORD:-Primary@123}"
+    ports:
+      - "${PRIMARY_PORT:-1433}:1433"
+    volumes:
+      - primary-data:/var/opt/mssql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  sql-secondary:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-secondary
+    hostname: sql-secondary
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${SECONDARY_SA_PASSWORD:-Secondary@123}"
+    ports:
+      - "${SECONDARY_PORT:-1434}:1433"
+    volumes:
+      - secondary-data:/var/opt/mssql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  primary-data:
+  secondary-data:
